@@ -1,0 +1,21 @@
+{
+  "id": "foundry-building-sheet",
+  "title": "Foundry Building Sheet",
+  "description": "Adds a custom Building actor sheet with configurable staff slots and a description field.",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "name": "Zerwolf"
+    }
+  ],
+  "compatibility": {
+    "minimum": "10",
+    "verified": "14"
+  },
+  "esmodules": [
+    "scripts/main.js"
+  ],
+  "styles": [
+    "styles/building.css"
+  ]
+}

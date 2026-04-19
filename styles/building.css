@@ -1,0 +1,181 @@
+.building-sheet {
+  height: 100%;
+}
+
+.building-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.5rem 0 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.building-title-wrap h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.building-subtitle {
+  margin: 0.2rem 0 0;
+  opacity: 0.7;
+}
+
+.building-meta {
+  padding-top: 0.35rem;
+  opacity: 0.85;
+  font-size: 0.95rem;
+}
+
+.building-body {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 1rem;
+  padding-top: 1rem;
+  min-height: 0;
+}
+
+.building-panel {
+  background: rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 1rem;
+  min-height: 0;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.building-button {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 0.35rem 0.7rem;
+  background: rgba(255, 255, 255, 0.05);
+  color: inherit;
+  cursor: pointer;
+}
+
+.building-button.small {
+  padding: 0.25rem 0.55rem;
+  font-size: 0.9rem;
+}
+
+.building-button.danger {
+  opacity: 0.9;
+}
+
+.staff-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.staff-slot {
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.staff-slot-top {
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.slot-icon {
+  width: 52px;
+  height: 52px;
+  border: 1px dashed rgba(255, 255, 255, 0.28);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  overflow: hidden;
+}
+
+.slot-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slot-icon-empty {
+  font-size: 1.5rem;
+  line-height: 1;
+  opacity: 0.75;
+}
+
+.staff-slot-name-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.staff-item-link {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.staff-item-link.staff-item-empty {
+  opacity: 0.7;
+  font-style: italic;
+}
+
+.staff-item-summary {
+  margin-top: 0.2rem;
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+.staff-slot-controls {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.staff-slot-bottom {
+  margin-top: 0.65rem;
+}
+
+.staff-slot-bottom label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+}
+
+.staff-quantity {
+  width: 72px;
+}
+
+.building-description {
+  width: 100%;
+  min-height: 460px;
+  resize: vertical;
+  border-radius: 10px;
+}
+
+.empty-state {
+  opacity: 0.7;
+  margin: 0;
+  padding: 0.5rem 0;
+}
+
+@media (max-width: 900px) {
+  .building-body {
+    grid-template-columns: 1fr;
+  }
+}

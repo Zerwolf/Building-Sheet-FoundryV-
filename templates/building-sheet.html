@@ -1,0 +1,79 @@
+<form class="{{cssClass}} building-sheet" autocomplete="off">
+  <header class="building-header">
+    <div class="building-title-wrap">
+      <h1>{{actor.name}}</h1>
+      <p class="building-subtitle">Building Sheet</p>
+    </div>
+    <div class="building-meta">
+      <span>{{staffTotal}} Staff Slot(s)</span>
+    </div>
+  </header>
+
+  <section class="building-body">
+    <aside class="building-panel building-staff-panel">
+      <div class="panel-header">
+        <h2>Staff</h2>
+        <button type="button" class="building-button" data-action="add-slot">+ Add Slot</button>
+      </div>
+
+      <div class="staff-list">
+        {{#if staffSlots.length}}
+          {{#each staffSlots as |slot|}}
+            <article class="staff-slot" data-slot-index="{{slot.index}}">
+              <div class="staff-slot-top">
+                <button type="button" class="slot-icon" data-action="slot-drop" title="Drop an Item here">
+                  {{#if slot.item}}
+                    <img src="{{slot.item.img}}" alt="{{slot.item.name}}" />
+                  {{else}}
+                    <span class="slot-icon-empty">+</span>
+                  {{/if}}
+                </button>
+
+                <div class="staff-slot-main">
+                  <div class="staff-slot-name-row">
+                    {{#if slot.item}}
+                      <span class="staff-item-link" title="Item assigned to this slot">{{slot.item.name}}</span>
+                    {{else}}
+                      <span class="staff-item-link staff-item-empty">Drop an Item here</span>
+                    {{/if}}
+                  </div>
+                  {{#if slot.item}}
+                    <div class="staff-item-summary">
+                      {{#if slot.item.type}}<span>Type: {{slot.item.type}}</span>{{/if}}
+                    </div>
+                  {{/if}}
+                </div>
+
+                <div class="staff-slot-controls">
+                  <button type="button" class="building-button small" data-action="clear-slot" title="Clear Item">Clear</button>
+                  <button type="button" class="building-button small danger" data-action="remove-slot" title="Remove Slot">×</button>
+                </div>
+              </div>
+
+              <div class="staff-slot-bottom">
+                <label>
+                  Quantity
+                  <input class="staff-quantity" type="number" min="1" value="{{slot.quantity}}" />
+                </label>
+              </div>
+            </article>
+          {{/each}}
+        {{else}}
+          <p class="empty-state">No staff slots yet. Add one to begin.</p>
+        {{/if}}
+      </div>
+    </aside>
+
+    <main class="building-panel building-description-panel">
+      <div class="panel-header">
+        <h2>Description</h2>
+      </div>
+
+      <textarea
+        class="building-description"
+        name="flags.{{moduleId}}.description"
+        rows="18"
+        placeholder="Write anything you want about this building...">{{description}}</textarea>
+    </main>
+  </section>
+</form>
